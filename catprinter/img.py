@@ -132,6 +132,7 @@ def read_img(
             int(height * factor)
         ),
         interpolation=cv2.INTER_AREA)
+    resized = resized.astype(float)
 
     if img_binarization_algo == 'atkinson':
         logger.info('⏳ Applying Atkinson dithering to image...')
@@ -172,10 +173,24 @@ def read_img(
 
 def show_preview(bin_img):
     # Convert from our boolean representation to float and invert.
-    preview_img = (~bin_img).astype(float)
+    preview_img = (~bin_img).astype(float) * 255
     cv2.imshow('Preview', preview_img)
     logger.info('ℹ️  Displaying preview.')
     # Calling waitKey(1) tells OpenCV to process its GUI events and actually display our image.
     cv2.waitKey(1)
     if input('🤔 Go ahead with print? [Y/n]? ').lower() == 'n':
         raise RuntimeError('Aborted print.')
+
+def save_preview(bin_img, filename='preview.png'):
+    # Convert from our boolean representation to float (0-1) and invert, then scale to 0-255.
+    # ~bin_img: True (black) -> False (white). Wait.
+    # bin_img: True (black pixel to print), False (white pixel).
+    # ~bin_img: False (black), True (white).
+    # We want white background (True/1/255) and black ink (False/0/0).
+    # So (~bin_img) gives True where it's white (background) and False where it's black (ink).
+    # .astype(float) -> 1.0 (white), 0.0 (black).
+    # * 255 -> 255 (white), 0 (black).
+    preview_img = (~bin_img).astype('uint8') * 255
+    cv2.imwrite(filename, preview_img)
+    logger.info(f'ℹ️  Preview saved to {filename}.')
+

@@ -29,7 +29,7 @@ SCAN_TIMEOUT_S = 10
 WAIT_AFTER_EACH_CHUNK_S = 0.02
 
 # Wait for printer done event timeout.
-WAIT_FOR_PRINTER_DONE_TIMEOUT = 30
+WAIT_FOR_PRINTER_DONE_TIMEOUT = 10
 
 
 async def scan(name: Optional[str], timeout: int):

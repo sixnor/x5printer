@@ -8,7 +8,7 @@ import os
 from catprinter import logger
 from catprinter.cmds import PRINT_WIDTH, cmds_print_img
 from catprinter.ble import run_ble
-from catprinter.img import read_img, show_preview
+from catprinter.img import read_img, show_preview, save_preview
 
 
 def parse_args():
@@ -38,6 +38,10 @@ def parse_args():
     args.add_argument('-e', '--energy', type=lambda h: int(h.removeprefix("0x"), 16),
                       help="Thermal energy. Between 0x0000 (light) and 0xffff (darker, default).",
                       default="0xffff")
+    args.add_argument('-q', '--quality', type=int, default=53,
+                      help="Print quality/density (0-100). Default 53 (0x35).")
+    args.add_argument('-f', '--feed', type=int, default=70,
+                      help="Paper feed amount at the end of print (dot lines). Default 25.")
     return args.parse_args()
 
 
@@ -66,13 +70,17 @@ def main():
             args.img_binarization_algo,
         )
         if args.show_preview:
-            show_preview(bin_img)
+            save_preview(bin_img)
+            if input('🤔 Go ahead with print? [Y/n]? ').lower() == 'n':
+                logger.info('🛑 Aborted print.')
+                return
     except RuntimeError as e:
         logger.error(f'🛑 {e}')
         return
 
     logger.info(f'✅ Read image: {bin_img.shape} (h, w) pixels')
-    data = cmds_print_img(bin_img, energy=args.energy)
+    data = cmds_print_img(bin_img, energy=args.energy,
+                          quality=args.quality, finish_feed=args.feed)
     logger.info(f'✅ Generated BLE commands: {len(data)} bytes')
 
     # Try to autodiscover a printer if --device is not specified.
