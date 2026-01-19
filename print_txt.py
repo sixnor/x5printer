@@ -11,8 +11,9 @@ from catprinter import logger
 from catprinter.cmds import cmds_print_img
 from catprinter.ble import run_ble
 
-# Default font path
-DEFAULT_FONT = "/usr/share/fonts/TTF/DejaVuSansMono.ttf"
+# Default font path - use font from assets folder
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_FONT = os.path.join(SCRIPT_DIR, "assets", "DejaVuSansMNerdFontMono-Regular.ttf")
 PRINT_WIDTH = 384
 
 def parse_args():
