@@ -5,14 +5,14 @@ Originally forked from https://github.com/rbaron/catprinter and modified to supp
 
 ## Installation
 ```bash
-pip install -r requirements.txt
+uv sync
 ```
 
 ## Usage
 
 ### Printing Images (`print.py`)
 ```bash
-python print.py <image_path> [options]
+uv run python print.py <image_path> [options]
 ```
 - `-b, --img-binarization-algo`: Choose binarization algorithm (`mean-threshold`, `floyd-steinberg`, `atkinson`, `halftone`, `none`).
 - `-s, --show-preview`: Saves image to `preview.png` for confirmation before printing.
@@ -23,7 +23,7 @@ python print.py <image_path> [options]
 
 ### Printing Text (`print_txt.py`)
 ```bash
-python print_txt.py <text_file> [options]
+uv run python print_txt.py <text_file> [options]
 ```
 Strict width checking is enforced. Lines wider than 384px will cause an error.
 - `-s, --size`: Font size. Default: 24.
