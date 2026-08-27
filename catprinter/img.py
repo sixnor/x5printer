@@ -120,8 +120,15 @@ def read_img(
     filename,
     print_width,
     img_binarization_algo,
+    rotation=0,
 ):
     im = cv2.imread(filename, cv2.IMREAD_GRAYSCALE)
+    if rotation == 90:
+        im = cv2.rotate(im, cv2.ROTATE_90_CLOCKWISE)
+    elif rotation == 180:
+        im = cv2.rotate(im, cv2.ROTATE_180)
+    elif rotation == 270:
+        im = cv2.rotate(im, cv2.ROTATE_90_COUNTERCLOCKWISE)
     height = im.shape[0]
     width = im.shape[1]
     factor = print_width / width

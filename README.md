@@ -20,6 +20,7 @@ uv run python print.py <image_path> [options]
 - `-e, --energy`: Thermal energy (0x0000 - 0xffff).
 - `-q, --quality`: Print quality/density (0-100). Default: 53.
 - `-f, --feed`: Paper feed distance at the end (dot lines). Default: 70.
+- `-r, --rotate`: Rotate the image by 0, 90, 180, or 270 degrees before printing. Default: 0.
 
 ### Printing Text (`print_txt.py`)
 ```bash

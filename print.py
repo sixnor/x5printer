@@ -42,6 +42,9 @@ def parse_args():
                       help="Print quality/density (0-100). Default 53 (0x35).")
     args.add_argument('-f', '--feed', type=int, default=70,
                       help="Paper feed amount at the end of print (dot lines). Default 25.")
+    args.add_argument('-r', '--rotate', type=int, choices=[0, 90, 180, 270],
+                      default=0,
+                      help="Rotate the image by this many degrees before printing.")
     return args.parse_args()
 
 
@@ -68,6 +71,7 @@ def main():
             args.filename,
             PRINT_WIDTH,
             args.img_binarization_algo,
+            args.rotate,
         )
         if args.show_preview:
             save_preview(bin_img)
